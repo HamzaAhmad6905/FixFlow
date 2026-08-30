@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixFlow — Prove the fix</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="logo">✦</span><div><strong>FixFlow</strong><small>AI repair agent</small></div></div>
+      <div class="repo">● HamzaAhmad6905 / FixFlow <span>main</span></div>
+      <div class="status"><i></i> Agent ready</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">ISSUE → REPAIR → PROOF</p><h1>Don't trust the fix.<br><em>Prove the fix.</em></h1><p class="sub">FixFlow investigates GitHub issues, reproduces bugs, makes a focused repair, runs tests, and reviews its own change before handoff.</p></div>
+        <button id="runBtn" class="primary">▶ Run repair agent</button>
+      </section>
+
+      <section class="grid">
+        <aside class="panel issue">
+          <div class="panel-title"><span>GITHUB ISSUE</span><b>● OPEN</b></div>
+          <div class="issue-num">#142</div>
+          <h2>Discount total is wrong when tax is applied</h2>
+          <p>Customers see an incorrect checkout total when a discount code is combined with sales tax.</p>
+          <div class="label-row"><span>bug</span><span>checkout</span><span>high priority</span></div>
+          <div class="divider"></div>
+          <div class="meta"><span>Reporter</span><strong>maya-dev</strong></div>
+          <div class="meta"><span>Created</span><strong>Today, 10:14</strong></div>
+        </aside>
+
+        <section class="panel activity">
+          <div class="panel-title"><span>AGENT ACTIVITY</span><span id="phase">WAITING</span></div>
+          <div id="steps" class="steps"></div>
+          <div id="terminal" class="terminal"><span>$</span> Waiting for agent...</div>
+        </section>
+
+        <aside class="panel proof">
+          <div class="panel-title"><span>PROOF OF REPAIR</span><b id="score">—</b></div>
+          <div class="proof-card"><span class="big-icon">✓</span><div><strong id="proofTitle">No repair yet</strong><p id="proofText">Run the agent to generate evidence.</p></div></div>
+          <div class="checks" id="checks">
+            <div>○ <span>Bug reproduced</span><b>—</b></div>
+            <div>○ <span>Focused patch</span><b>—</b></div>
+            <div>○ <span>Regression test</span><b>—</b></div>
+            <div>○ <span>Full suite</span><b>—</b></div>
+            <div>○ <span>Self-review</span><b>—</b></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel diff"><div class="panel-title"><span>PATCH</span><span id="files">0 files changed</span></div><pre><span class="dim">checkout.py</span>
+<span class="minus">- total = subtotal + tax - discount</span>
+<span class="plus">+ taxable_total = subtotal - discount</span>
+<span class="plus">+ total = taxable_total + tax</span>
+
+<span class="dim">tests/test_checkout.py</span>
+<span class="plus">+ def test_discount_applied_before_tax():</span>
+<span class="plus">+     assert checkout(100, 10, 10) == 99</span></pre></div>
+        <div class="panel handoff"><div class="panel-title"><span>FINAL HANDOFF</span><span>READY</span></div><div class="handoff-body"><div><small>ROOT CAUSE</small><p>Discount was subtracted after tax, inflating the taxable amount.</p></div><div><small>VERIFICATION</small><p><strong>49/49 tests passed</strong> · 0 regressions · 2 files changed</p></div><button class="secondary" id="prBtn">Create pull request ↗</button></div></div>
+      </section>
+    </main>
+    <footer><span>FixFlow v0.1</span><span>Built with an agentic workflow · Investigation • Action • Verification • Recovery</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
